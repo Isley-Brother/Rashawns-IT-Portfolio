@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Vance | Systems & Cloud Infrastructure Engineer</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="accent-text">&gt;_</span> alex.vance<span class="blink">_</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="nav-links" id="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Tech Stack</a>
+                <a href="#projects">Architecture & Labs</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact" class="btn btn-outline-sm">Contact</a>
+            </nav>
+
+            <!-- Mobile Hamburger -->
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="about" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="status-badge">
+                    <span class="status-dot"></span> Available for Infrastructure & Cloud Roles
+                </div>
+                <h1>Hi, I'm <span class="gradient-text">Alex Vance</span></h1>
+                <h2 class="typing-wrapper">
+                    I build & secure <span id="typing-text" class="accent-text"></span><span class="cursor">|</span>
+                </h2>
+                <p class="hero-desc">
+                    IT Systems & Cloud Infrastructure Engineer specializing in automated Linux deployments, zero-trust network architecture, Kubernetes orchestration, and proactive security monitoring.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">Explore Systems & Labs</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+
+            <!-- Interactive Terminal Widget -->
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="terminal-title">alex@prod-cluster-01: ~</span>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+                    <div class="term-line"><span class="prompt">$</span> neofetch --it-profile</div>
+                    <div class="term-output">
+                        <p><span class="key">OS:</span> Ubuntu 24.04 LTS / Debian Hardened</p>
+                        <p><span class="key">Uptime:</span> 99.98% SLA Across 40+ Nodes</p>
+                        <p><span class="key">Cloud:</span> AWS, Azure, Proxmox VE</p>
+                        <p><span class="key">Automation:</span> Terraform, Ansible, Bash, Python</p>
+                        <p><span class="key">Security:</span> Zero-Trust, WireGuard, SIEM</p>
+                    </div>
+                    <div class="term-line"><span class="prompt">$</span> systemctl status portfolio.service</div>
+                    <div class="term-output success-text">● portfolio.service - Active: active (running)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills / Tech Stack Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// 01. CAPABILITIES</span>
+                <h2>Technical Stack</h2>
+                <p>Core technologies, protocols, and automation tools I work with daily.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-bar" id="skill-filters">
+                <button class="filter-btn active" data-filter="all">All Stack</button>
+                <button class="filter-btn" data-filter="cloud">Cloud & DevOps</button>
+                <button class="filter-btn" data-filter="network">Networking & Security</button>
+                <button class="filter-btn" data-filter="sysadmin">SysAdmin & Scripting</button>
+            </div>
+
+            <div class="skills-grid" id="skills-grid">
+                <!-- Populated dynamically via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Homelab Architecture -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// 02. DEPLOYMENTS</span>
+                <h2>Infrastructure & Lab Projects</h2>
+                <p>Click on any project to inspect its network topology and architectural breakdown.</p>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+                <!-- Populated dynamically via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Experience -->
+    <section id="certifications" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// 03. CREDENTIALS</span>
+                <h2>Certifications & Experience</h2>
+            </div>
+
+            <div class="creds-grid">
+                <div class="card">
+                    <h3>Active Certifications</h3>
+                    <ul class="cert-list">
+                        <li>
+                            <span class="cert-badge">AWS</span>
+                            <div>
+                                <strong>AWS Certified Solutions Architect – Associate</strong>
+                                <span class="meta">Issued 2025 • Cloud Architecture</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="cert-badge">SEC</span>
+                            <div>
+                                <strong>CompTIA Security+ (SY0-701)</strong>
+                                <span class="meta">Issued 2024 • Network & Endpoint Security</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="cert-badge">NET</span>
+                            <div>
+                                <strong>Cisco Certified Network Associate (CCNA)</strong>
+                                <span class="meta">Issued 2024 • Routing, Switching & VLANs</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Experience</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="time">2024 – Present</span>
+                            <h4>Systems & Cloud Administrator</h4>
+                            <p class="company">Nexus Managed Cloud Services</p>
+                            <p>Automated Linux server provisioning with Ansible, reducing deployment times by 70%, and managed hybrid AWS/on-prem VPN infrastructure.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">2022 – 2024</span>
+                            <h4>IT Support & Network Specialist</h4>
+                            <p class="company">Vanguard Logistics Group</p>
+                            <p>Administered Active Directory, Entra ID, VLAN segmentation, and Tier-2/3 incident resolution for 350+ endpoints.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+        <div class="container contact-container">
+            <div class="section-header">
+                <span class="section-tag">// 04. CONNECT</span>
+                <h2>Initialize Connection</h2>
+                <p>Looking for a systems engineer, cloud admin, or security specialist? Send a message below.</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="direct-contact">
+                    <span>Direct Email:</span>
+                    <code id="email-text">alex.vance@example.com</code>
+                    <button id="copy-email-btn" class="btn btn-outline-sm">Copy Email</button>
+                </div>
+
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="jane@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="4" placeholder="Tell me about your infrastructure needs or open role..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Transmit Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; <span id="year"></span> Alex Vance. Built with pure HTML, CSS & JS.</p>
+            <div class="social-links">
+                <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Architecture Modal -->
+    <div class="modal-backdrop" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Project Title</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-desc" class="modal-desc"></p>
+                <h4>System Architecture & Topology</h4>
+                <pre class="ascii-diagram" id="modal-diagram"></pre>
+                <h4>Key Outcomes</h4>
+                <ul id="modal-outcomes" class="outcomes-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Notification message</div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
