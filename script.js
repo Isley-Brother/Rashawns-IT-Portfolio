@@ -194,35 +194,6 @@ navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => navLinks.classList.remove("active"));
 });
 
-// --- TOAST & CONTACT INTERACTIONS ---
-function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 3000);
-}
-
-document.getElementById("copy-email-btn").addEventListener("click", () => {
-    const email = document.getElementById("email-text").textContent;
-    navigator.clipboard.writeText(email);
-    showToast("Email copied to clipboard!");
-});
-
-document.getElementById("contact-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    if (!name || !email || !message) {
-        showToast("Please fill in all fields.");
-        return;
-    }
-
-    showToast(`Thanks ${name}! Message logged.`);
-    e.target.reset();
-});
-
 // --- INITIALIZE ---
 document.getElementById("year").textContent = new Date().getFullYear();
 typeEffect();
