@@ -100,7 +100,7 @@ function typeEffect() {
 
 // --- TERMINAL TYPING ANIMATION ---
 const terminalLines = [
-    { type: "command", text: "neofetch --it-profile" },
+    { type: "command", text: "fastfetch --it-profile" },
     { type: "output", key: "Focus:", value: "CompTIA A+ ce (Core 1 & Core 2)" },
     { type: "output", key: "Progress:", value: "1% Complete — Just Getting Started" },
     { type: "output", key: "OS Labs:", value: "Windows 11, Ubuntu Linux" },
