@@ -1,2 +1,2 @@
-# Rashawns-IT-Portfolio-
-.
+# Rashawns-IT-Portfolio
+
