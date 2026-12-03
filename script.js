@@ -1,72 +1,69 @@
-// --- DATA CONFIGURATION (Customize your skills & projects here) ---
+// --- DATA CONFIGURATION (Customize your study progress & practice labs here) ---
 const roles = [
-    "resilient cloud infrastructure.",
-    "zero-trust network architectures.",
-    "automated CI/CD & IaC pipelines.",
-    "hardened Linux environments."
+    "CompTIA A+ ce fundamentals.",
+    "hardware & PC troubleshooting.",
+    "Windows & Linux administration.",
+    "networking & security basics."
 ];
 
 const skillsData = [
-    { name: "AWS & Azure Cloud", category: "cloud", tools: "EC2, VPC, IAM, S3, EKS, Azure AD", level: 92 },
-    { name: "Infrastructure as Code", category: "cloud", tools: "Terraform, Ansible, CloudFormation", level: 90 },
-    { name: "Containers & Orchestration", category: "cloud", tools: "Docker, Kubernetes (K3s/EKS), Helm", level: 85 },
-    { name: "Network Engineering", category: "network", tools: "BGP, OSPF, VLANs, pfSense, Cisco IOS", level: 88 },
-    { name: "Security & Zero-Trust", category: "network", tools: "WireGuard, Wazuh SIEM, CrowdStrike, TLS", level: 86 },
-    { name: "Linux Administration", category: "sysadmin", tools: "RHEL, Ubuntu Server, systemd, SELinux", level: 95 },
-    { name: "Scripting & Automation", category: "sysadmin", tools: "Python, Bash, PowerShell, Git", level: 89 },
-    { name: "Windows & Identity", category: "sysadmin", tools: "Active Directory, GPO, Entra ID, DNS/DHCP", level: 87 }
+    { name: "CompTIA A+ ce Prep", category: "hardware", tools: "Core 1 & Core 2 Study Roadmap", level: 1 },
+    { name: "PC Hardware & Peripherals", category: "hardware", tools: "Motherboards, RAM, Storage, BIOS/UEFI", level: 5 },
+    { name: "Windows OS Fundamentals", category: "os", tools: "Windows 11, Task Manager, Control Panel, CMD", level: 5 },
+    { name: "Linux Command Line Basics", category: "os", tools: "Ubuntu Desktop, File Navigation, Permissions", level: 2 },
+    { name: "Networking Basics", category: "network", tools: "IP Addressing, DNS, DHCP, Routers & Wi-Fi", level: 3 },
+    { name: "Security Fundamentals", category: "network", tools: "Password Hygiene, MFA, Malware Prevention", level: 3 }
 ];
 
 const projectsData = [
     {
         id: 1,
-        title: "High-Availability Proxmox & K3s Homelab",
-        summary: "3-node hyperconverged virtualization cluster hosting containerized services behind a reverse proxy and WireGuard mesh.",
-        tags: ["Proxmox", "Kubernetes", "Traefik", "WireGuard"],
-        diagram: `[Internet] ---> [pfSense Firewall / WireGuard VPN]
+        title: "VirtualBox Windows & Linux Study Lab",
+        summary: "Setting up virtual machines on a personal PC to safely practice operating system installations and command-line basics.",
+        tags: ["VirtualBox", "Windows 11", "Ubuntu", "CompTIA A+"],
+        diagram: `[Host PC] ---> [Oracle VirtualBox Hypervisor]
                      |
-           [Traefik Reverse Proxy + TLS]
-                     |
-     +---------------+---------------+
-     |               |               |
-[Node 01: K3s]  [Node 02: K3s]  [Node 03: NAS/NFS]
- (Monitoring)    (App Workloads)  (Automated Backups)`,
+          +----------+----------+
+          |                     |
+   [Windows 11 VM]       [Ubuntu Linux VM]
+ (Admin Tools & CMD)   (Terminal & File System)`,
         outcomes: [
-            "Achieved automated SSL certificate renewal and zero-downtime rolling updates.",
-            "Configured Prometheus & Grafana alerting for CPU, memory, and SMART disk health.",
-            "Eliminated public exposed management ports using WireGuard split-tunnel VPN."
+            "Goal: Practice clean OS installations, partitioning, and system updates.",
+            "Goal: Learn basic Windows Command Prompt and Linux Bash navigation.",
+            "Goal: Take VM snapshots to safely test troubleshooting steps."
         ]
     },
     {
         id: 2,
-        title: "Automated AWS Multi-Tier VPC Deployment",
-        summary: "Production-ready AWS environment provisioned entirely via Terraform with isolated public/private subnets and NAT gateways.",
-        tags: ["Terraform", "AWS VPC", "GitHub Actions", "IAM"],
-        diagram: `[GitHub Actions CI/CD] --(Terraform Apply)--> [AWS Cloud]
-                                                 |
-                                        [VPC 10.0.0.0/16]
-                                          /           \\
-                            [Public Subnets]         [Private Subnets]
-                            (ALB + NAT GW)           (EC2 Auto-Scaling + RDS)`,
+        title: "PC Hardware Teardown & Diagnostics Practice",
+        summary: "Hands-on identification of internal computer components, cabling standards, and POST troubleshooting steps.",
+        tags: ["Hardware", "BIOS/UEFI", "Troubleshooting", "Core 1"],
+        diagram: `[Power Supply (PSU)] ---> [Motherboard]
+                              |
+             +----------------+----------------+
+             |                |                |
+        [CPU & Cooler]    [RAM Slots]    [NVMe / SATA SSD]`,
         outcomes: [
-            "Reduced environment spin-up time from 4 hours of manual clicking to 6 minutes.",
-            "Enforced least-privilege IAM roles and encrypted S3 state locking.",
-            "Passed automated Checkov security compliance scans on every pull request."
+            "Goal: Identify CPU sockets, RAM generations, and storage interfaces.",
+            "Goal: Configure boot order and hardware settings inside BIOS/UEFI.",
+            "Goal: Apply the 6-step CompTIA troubleshooting methodology."
         ]
     },
     {
         id: 3,
-        title: "Centralized SIEM & Threat Detection Stack",
-        summary: "Deployed Wazuh SIEM across 25+ Linux and Windows endpoints for real-time log ingestion, FIM, and brute-force mitigation.",
-        tags: ["Wazuh SIEM", "Sysmon", "Linux", "Active Response"],
-        diagram: `[Linux Servers] --(Auditd Logs)--+
-                                 |--> [Wazuh Manager & Indexer] --> [Alert Dashboard]
-[Windows Hosts] --(Sysmon)-------+              |
-                                      (Automated Firewall Block)`,
+        title: "Home Network & Router Configuration Lab",
+        summary: "Exploring local area network (LAN) settings, IPv4 addressing, DHCP reservations, and basic wireless security.",
+        tags: ["Networking", "TCP/IP", "DHCP/DNS", "Wi-Fi Security"],
+        diagram: `[ISP Modem] ---> [Home Router / Firewall]
+                        |
+         +--------------+--------------+
+         |                             |
+  [Wired Desktop]              [Wireless Devices]
+  (Static IP Test)             (WPA2/WPA3 Security)`,
         outcomes: [
-            "Configured active response rules to automatically block SSH/RDP brute-force IPs.",
-            "Implemented File Integrity Monitoring (FIM) on critical /etc and registry paths.",
-            "Reduced mean-time-to-detect (MTTD) suspicious privilege escalations to under 30 seconds."
+            "Goal: Practice using ping, ipconfig, tracert, and nslookup diagnostics.",
+            "Goal: Understand subnet masks, default gateways, and DNS resolution.",
+            "Goal: Document network topology as part of CompTIA A+ Core 1 prep."
         ]
     }
 ];
@@ -155,7 +152,7 @@ function renderProjects() {
                 </div>
             </div>
             <button class="btn btn-secondary full-width inspect-btn" data-id="${project.id}">
-                Inspect Architecture
+                Inspect Lab Setup
             </button>
         `;
         projectsGrid.appendChild(card);
