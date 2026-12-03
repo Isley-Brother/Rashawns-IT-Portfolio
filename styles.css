@@ -271,6 +271,7 @@ body {
 .terminal-body {
     padding: 1.25rem;
     font-size: 0.88rem;
+    min-height: 235px;
 }
 
 .term-line {
@@ -291,6 +292,16 @@ body {
 .term-output .key {
     color: var(--accent);
     font-weight: 600;
+}
+
+.term-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background-color: var(--accent);
+    vertical-align: middle;
+    margin-left: 3px;
+    animation: blink 1s step-end infinite;
 }
 
 /* Sections */
@@ -536,66 +547,6 @@ body {
     color: var(--text-secondary);
 }
 
-/* Contact */
-.contact-container {
-    max-width: 680px;
-}
-
-.contact-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 2rem;
-}
-
-.direct-contact {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-    background: var(--bg-primary);
-    padding: 0.85rem 1rem;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-}
-
-.direct-contact code {
-    font-family: var(--font-mono);
-    color: var(--accent);
-}
-
-.form-group {
-    margin-bottom: 1.25rem;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 0.75rem;
-    background: var(--bg-primary);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-}
-
 /* Footer */
 .footer {
     padding: 2rem 0;
@@ -695,28 +646,6 @@ body {
 
 .outcomes-list li {
     margin-bottom: 0.4rem;
-}
-
-/* Toast */
-.toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--accent);
-    color: #0b0f19;
-    font-weight: 600;
-    padding: 0.75rem 1.25rem;
-    border-radius: 6px;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.3s ease;
-    pointer-events: none;
-    z-index: 300;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 /* Responsive */
