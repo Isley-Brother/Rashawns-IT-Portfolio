@@ -98,6 +98,63 @@ function typeEffect() {
     setTimeout(typeEffect, speed);
 }
 
+// --- TERMINAL TYPING ANIMATION ---
+const terminalLines = [
+    { type: "command", text: "neofetch --it-profile" },
+    { type: "output", key: "Focus:", value: "CompTIA A+ ce (Core 1 & Core 2)" },
+    { type: "output", key: "Progress:", value: "1% Complete — Just Getting Started" },
+    { type: "output", key: "OS Labs:", value: "Windows 11, Ubuntu Linux" },
+    { type: "output", key: "Topics:", value: "Hardware, Networking, Troubleshooting" },
+    { type: "output", key: "Goal:", value: "Help Desk / IT Support Technician" },
+    { type: "command", text: "systemctl status learning.service" },
+    { type: "status", text: "● learning.service - Active: active (running)" }
+];
+
+async function runTerminalAnimation() {
+    const terminalBody = document.getElementById("terminal-body");
+    if (!terminalBody) return;
+    terminalBody.innerHTML = "";
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+    let currentOutputBlock = null;
+
+    for (const item of terminalLines) {
+        if (item.type === "command") {
+            currentOutputBlock = null;
+            const line = document.createElement("div");
+            line.className = "term-line";
+            line.innerHTML = `<span class="prompt">$</span> <span class="cmd-text"></span><span class="term-cursor"></span>`;
+            terminalBody.appendChild(line);
+
+            const cmdSpan = line.querySelector(".cmd-text");
+            const cursor = line.querySelector(".term-cursor");
+
+            await sleep(400);
+            for (const char of item.text) {
+                cmdSpan.textContent += char;
+                await sleep(45); // Typing speed per character
+            }
+            await sleep(250);
+            cursor.remove();
+        } else if (item.type === "output") {
+            if (!currentOutputBlock) {
+                currentOutputBlock = document.createElement("div");
+                currentOutputBlock.className = "term-output";
+                terminalBody.appendChild(currentOutputBlock);
+            }
+            const p = document.createElement("p");
+            p.innerHTML = `<span class="key">${item.key}</span> ${item.value}`;
+            currentOutputBlock.appendChild(p);
+            await sleep(110); // Delay between output lines
+        } else if (item.type === "status") {
+            const statusDiv = document.createElement("div");
+            statusDiv.className = "term-output success-text";
+            statusDiv.innerHTML = `${item.text}<span class="term-cursor"></span>`;
+            terminalBody.appendChild(statusDiv);
+        }
+    }
+}
+
 // --- RENDER SKILLS & FILTERING ---
 const skillsGrid = document.getElementById("skills-grid");
 const filterBtns = document.querySelectorAll(".filter-btn");
@@ -197,5 +254,6 @@ navLinks.querySelectorAll("a").forEach(link => {
 // --- INITIALIZE ---
 document.getElementById("year").textContent = new Date().getFullYear();
 typeEffect();
+runTerminalAnimation();
 renderSkills();
 renderProjects();
